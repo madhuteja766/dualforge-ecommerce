@@ -11,6 +11,7 @@ import pandas as pd
 import datetime
 import json
 import re
+import time
 
 st.set_page_config(
     page_title="DualForge E-Commerce",
@@ -724,7 +725,7 @@ elif selected_page == "📦 Order History":
     if not st.session_state.orders:
         st.info("No orders found for this account.")
     else:
-        for ord_data in st.session_state.orders:
+        for idx, ord_data in enumerate(st.session_state.orders):
             with st.expander(f"Order #{ord_data['id']} — {ord_data['date']} — ₹{ord_data['total']:,.2f} [{ord_data['status']}]", expanded=True):
                 st.markdown(f"**Tracking Number:** `{ord_data['tracking']}`")
                 st.markdown("**Purchased Items:**")
@@ -750,7 +751,8 @@ Seller        : DualForge Verified Store (GSTIN: 27AAAAA0000A1Z5)
                     label="📄 Download Tax Invoice (TXT)",
                     data=invoice_text,
                     file_name=f"Invoice_{ord_data['id']}.txt",
-                    mime="text/plain"
+                    mime="text/plain",
+                    key=f"inv_{idx}_{ord_data['id']}"
                 )
 
 # ----------------- 10. ABOUT PLATFORM -----------------
